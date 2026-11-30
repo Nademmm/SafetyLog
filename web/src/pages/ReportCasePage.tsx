@@ -20,6 +20,7 @@ import {
   localizeAreaName,
   localizeCaseStatusLabel,
   localizeCaseTypeName,
+  localizeCategoryName,
   localizeContentText,
   localizeMachineName,
   useLanguage,
@@ -773,7 +774,10 @@ export function ReportCasePage() {
               >
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
                   <span className="text-[var(--muted)]">
-                    {pick('Kategori:', 'Category:')} <strong className="text-[var(--text)]">{aiTriage.category_name}</strong>
+                    {pick('Kategori:', 'Category:')}{' '}
+                    <strong className="text-[var(--text)]">
+                      {localizeCategoryName(lang, aiTriage.category_name)}
+                    </strong>
                   </span>
                   <span className="text-[var(--muted)]">
                     {pick('Keparahan', 'Severity')} <strong className="text-[var(--text)]">{aiTriage.severity}</strong> · {pick('Kemungkinan', 'Likelihood')}{' '}
@@ -783,14 +787,16 @@ export function ReportCasePage() {
                 {aiTriage.reasoning.length > 0 && (
                   <ul className="list-disc space-y-0.5 pl-5 text-[12px] text-[var(--muted)]">
                     {aiTriage.reasoning.map((reason, idx) => (
-                      <li key={`${reason}-${idx}`}>{reason}</li>
+                      <li key={`${reason}-${idx}`}>{localizeContentText(lang, reason)}</li>
                     ))}
                   </ul>
                 )}
                 {aiTriage.additional_information.length > 0 && (
                   <div className="text-[12px] text-[var(--muted)]">
                     <span className="font-medium">{pick('Informasi yang belum ada:', 'Missing information:')}</span>{' '}
-                    {aiTriage.additional_information.join(' · ')}
+                    {aiTriage.additional_information
+                      .map((info) => localizeContentText(lang, info))
+                      .join(' · ')}
                   </div>
                 )}
                 <div className="text-[11px] text-[var(--faint)]">

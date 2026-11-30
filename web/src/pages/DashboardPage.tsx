@@ -6,6 +6,7 @@ import { ApiError, apiFetch } from '@/lib/api'
 import { useAuth } from '@/lib/auth-helpers'
 import { formatDateTime } from '@/lib/format'
 import {
+  localizeAiText,
   localizeContentText,
   localizeMachineName,
   localizeSiteName,
@@ -293,7 +294,7 @@ export function DashboardPage() {
             className="space-y-3 rounded-[6px] border border-[var(--rule)] bg-[var(--ground)] p-3.5"
           >
             <div className="text-[14px] font-semibold text-[var(--text)]">
-              {aiSummary.headline}
+              {localizeAiText(lang, aiSummary.headline)}
             </div>
 
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
@@ -301,7 +302,7 @@ export function DashboardPage() {
                 <div className="text-[12px] font-semibold text-[var(--muted)]">{pick('Temuan utama', 'Key findings')}</div>
                 <ul className="list-disc space-y-1 pl-5 text-[13px] text-[var(--text)]">
                   {aiSummary.key_findings.map((item, idx) => (
-                    <li key={`finding-${idx}`}>{item}</li>
+                    <li key={`finding-${idx}`}>{localizeAiText(lang, item)}</li>
                   ))}
                 </ul>
               </div>
@@ -316,7 +317,7 @@ export function DashboardPage() {
                     </li>
                   ) : (
                     aiSummary.suggested_follow_ups.map((item, idx) => (
-                      <li key={`followup-${idx}`}>{item}</li>
+                      <li key={`followup-${idx}`}>{localizeAiText(lang, item)}</li>
                     ))
                   )}
                 </ul>
@@ -330,7 +331,7 @@ export function DashboardPage() {
                     </li>
                   ) : (
                     aiSummary.trend_observations.map((item, idx) => (
-                      <li key={`trend-${idx}`}>{item}</li>
+                      <li key={`trend-${idx}`}>{localizeAiText(lang, item)}</li>
                     ))
                   )}
                 </ul>
@@ -346,7 +347,7 @@ export function DashboardPage() {
                     </li>
                   ) : (
                     aiSummary.data_limitations.map((item, idx) => (
-                      <li key={`limitation-${idx}`}>{item}</li>
+                      <li key={`limitation-${idx}`}>{localizeAiText(lang, item)}</li>
                     ))
                   )}
                 </ul>
@@ -355,11 +356,12 @@ export function DashboardPage() {
 
             <div className="border-t border-[var(--rule)] pt-2.5 space-y-0.5 text-[12px] text-[var(--faint)]">
               <div>
-                {aiSummary.period?.label ??
-                  pick(
-                    'Periode mengikuti data dashboard yang tersedia.',
-                    'Period follows available dashboard data.',
-                  )}
+                {aiSummary.period?.label
+                  ? localizeAiText(lang, aiSummary.period.label)
+                  : pick(
+                      'Periode mengikuti data dashboard yang tersedia.',
+                      'Period follows available dashboard data.',
+                    )}
                 {' · '}
                 {pick('Data hingga', 'Data as of')}{' '}
                 {formatDateTime(aiSummary.period?.as_of ?? aiSummary.generated_at)}.

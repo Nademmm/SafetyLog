@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  localizeAiText,
   localizeAreaName,
   localizeCategoryName,
   localizeContentText,
@@ -57,6 +58,51 @@ describe('i18n', () => {
     expect(
       localizeContentText('en', 'Tindakan perbaikan komponen terkait'),
     ).toBe('Corrective action for related component')
+  })
+
+  it('localizes auth and API error messages in English mode', () => {
+    expect(localizeContentText('en', 'Email atau password salah.')).toBe(
+      'Incorrect email or password.',
+    )
+    expect(localizeContentText('en', 'Email atau password salah')).toBe(
+      'Incorrect email or password.',
+    )
+    expect(
+      localizeContentText(
+        'en',
+        'Terlalu banyak percobaan login gagal. Silakan coba lagi dalam 45 detik.',
+      ),
+    ).toBe('Too many login attempts. Please try again in 45 seconds.')
+    expect(
+      localizeContentText('id', 'Email atau password salah.'),
+    ).toBe('Email atau password salah.')
+  })
+
+  it('localizes AI suggestions and summary texts in English mode', () => {
+    expect(
+      localizeAiText(
+        'en',
+        'Beberapa kasus terdahulu memiliki kemiripan dengan laporan ini untuk ditinjau lebih lanjut.',
+      ),
+    ).toBe('Several historical cases share similarities with this report for further review.')
+
+    expect(
+      localizeAiText(
+        'en',
+        'Tidak ditemukan kandidat kasus terdahulu yang relevan dan dapat Anda akses.',
+      ),
+    ).toBe('No relevant historical case candidates found that you can access.')
+
+    expect(
+      localizeAiText(
+        'en',
+        'AI menemukan kemungkinan duplikat. Periksa sebelum melanjutkan.',
+      ),
+    ).toBe('AI found a possible duplicate. Review before continuing.')
+
+    expect(
+      localizeAiText('en', 'Data historis belum cukup.'),
+    ).toBe('Insufficient historical data.')
   })
 })
 

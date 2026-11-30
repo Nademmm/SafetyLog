@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
-import { useLanguage } from '@/lib/i18n-helpers'
+import { localizeContentText, useLanguage } from '@/lib/i18n-helpers'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -28,7 +28,7 @@ export function SignIn6({
   serverError,
   onSubmit,
 }: SignIn6Props) {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const [showPassword, setShowPassword] = React.useState(false)
 
   return (
@@ -67,7 +67,7 @@ export function SignIn6({
             className="flex items-start gap-2.5 rounded-[6px] border border-[var(--safety-danger-border)] bg-[var(--safety-danger-bg)] px-3.5 py-3 text-[13px] text-[var(--safety-danger-foreground)]"
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-            <span>{serverError}</span>
+            <span>{localizeContentText(lang, serverError)}</span>
           </div>
         )}
 

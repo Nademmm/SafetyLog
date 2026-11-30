@@ -1,3 +1,5 @@
+import { localizeContentText, readStoredLanguage } from '@/lib/i18n-helpers'
+
 const TOKEN_KEY = 'safetylog_token'
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '/api'
 
@@ -63,6 +65,10 @@ export async function apiFetch<T>(
   const token = getStoredToken()
   const headers = new Headers(options.headers)
   headers.set('Accept', 'application/json')
+  const clientLang = readStoredLanguage()
+  if (!headers.has('Accept-Language')) {
+    headers.set('Accept-Language', clientLang)
+  }
 
   let body = options.body
   if (options.json !== undefined) {
@@ -83,7 +89,10 @@ export async function apiFetch<T>(
     })
   } catch {
     throw new ApiError(
-      'Tidak dapat terhubung ke server. Periksa koneksi jaringan Anda.',
+      localizeContentText(
+        clientLang,
+        'Tidak dapat terhubung ke server. Periksa koneksi jaringan Anda.',
+      ),
       0,
       { error_code: 'NETWORK_ERROR' },
     )
@@ -110,9 +119,10 @@ export async function apiFetch<T>(
         ? `Layanan server atau AI tidak merespons tepat waktu (${res.status}). Silakan coba lagi.`
         : `Permintaan gagal (${res.status}).`
 
-    const message =
+    const rawMessage =
       (typeof data.message === 'string' && data.message) ||
       fallbackMessage
+    const message = localizeContentText(readStoredLanguage(), rawMessage)
     throw new ApiError(message, res.status, {
       error_code: typeof data.error_code === 'string' ? data.error_code : undefined,
       errors: data.errors as Record<string, string[]> | undefined,
@@ -129,6 +139,10 @@ export async function apiFetchBlob(
 ): Promise<Blob> {
   const token = getStoredToken()
   const headers = new Headers(options.headers)
+  const clientLang = readStoredLanguage()
+  if (!headers.has('Accept-Language')) {
+    headers.set('Accept-Language', clientLang)
+  }
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
   }
@@ -141,7 +155,10 @@ export async function apiFetchBlob(
     })
   } catch {
     throw new ApiError(
-      'Tidak dapat terhubung ke server. Periksa koneksi jaringan Anda.',
+      localizeContentText(
+        clientLang,
+        'Tidak dapat terhubung ke server. Periksa koneksi jaringan Anda.',
+      ),
       0,
       { error_code: 'NETWORK_ERROR' },
     )
@@ -152,7 +169,10 @@ export async function apiFetchBlob(
       setStoredToken(null)
       unauthorizedHandler?.()
     }
-    throw new ApiError(`Gagal memuat berkas (${res.status}).`, res.status)
+    throw new ApiError(
+      localizeContentText(clientLang, `Gagal memuat berkas (${res.status}).`),
+      res.status,
+    )
   }
 
   return res.blob()

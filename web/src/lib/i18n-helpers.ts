@@ -575,16 +575,180 @@ const CONTENT_TRANSLATIONS_EN: Record<string, string> = {
 
   // Common AI sentences
   'tidak ditemukan kandidat kasus terdahulu yang relevan dan dapat anda akses.':
-    'No relevant prior cases found accessible to your account.',
+    'No relevant historical case candidates found that you can access.',
+  'beberapa kasus terdahulu memiliki kemiripan dengan laporan ini untuk ditinjau lebih lanjut.':
+    'Several historical cases share similarities with this report for further review.',
+  'respons ai tidak menghasilkan saran tindakan yang valid.':
+    'AI response did not produce valid action suggestions.',
+  'ringkasan ai tidak memiliki isi yang dapat digunakan.':
+    'AI summary has no usable content.',
+  'gagal meminta saran triase ai.':
+    'Failed to request AI triage suggestion.',
+  'gagal meminta saran tindakan ai.':
+    'Failed to request AI action suggestions.',
+  'gagal menyusun ringkasan ai.':
+    'Failed to generate AI summary.',
+  'periode mengikuti data dashboard yang tersedia.':
+    'Period follows available dashboard data.',
+  'rekomendasi awal, tetap tinjau dan simpan melalui triase resmi.':
+    'Initial recommendation — review and save via official triage.',
+  'rekomendasi ai harus ditinjau, penilaian resmi dilakukan melalui triase.':
+    'AI recommendation must be reviewed; official assessment is done during triage.',
+  'pilih draf lalu sesuaikan judul dan instruksi sebelum disimpan.':
+    'Select a draft then adjust title and instructions before saving.',
+  'ai menemukan kemungkinan duplikat. periksa sebelum melanjutkan.':
+    'AI found a possible duplicate. Review before continuing.',
+  'tidak ada kandidat kasus historis yang relevan untuk dianalisis.':
+    'No relevant historical case candidates to analyze.',
+  'tidak ada catatan keterbatasan.':
+    'No limitation notes.',
+  'belum ada saran tindak lanjut.':
+    'No follow-up suggestions yet.',
+  'data historis belum cukup.':
+    'Insufficient historical data.',
+  'ringkasan perlu ditinjau.':
+    'Summary requires review.',
+
+  // Auth, Validation & API error messages
+  'email atau password salah.': 'Incorrect email or password.',
+  'email atau password salah': 'Incorrect email or password.',
+  'akun atau organisasi anda sedang tidak aktif.':
+    'Your account or organization is currently inactive.',
+  'akun atau organisasi anda sedang tidak aktif':
+    'Your account or organization is currently inactive.',
+  'silakan login terlebih dahulu.': 'Please sign in first.',
+  'silakan login terlebih dahulu': 'Please sign in first.',
+  'password saat ini tidak sesuai.': 'Current password does not match.',
+  'password saat ini tidak sesuai': 'Current password does not match.',
+  'password berhasil diperbarui.': 'Password successfully updated.',
+  'login berhasil.': 'Sign in successful.',
+  'logout berhasil.': 'Sign out successful.',
+  'seluruh sesi perangkat berhasil dikeluarkan.':
+    'All device sessions successfully signed out.',
+  'anda tidak memiliki hak akses untuk tindakan ini.':
+    'You do not have access rights for this action.',
+  'anda tidak memiliki hak akses untuk tindakan ini':
+    'You do not have access rights for this action.',
+  'kode qr mesin tidak ditemukan.': 'Machine QR code not found.',
+  'kode qr mesin tidak ditemukan': 'Machine QR code not found.',
+  'mesin ini sudah diarsipkan dan tidak dapat dipilih.':
+    'This machine is archived and cannot be selected.',
+  'mesin tidak ditemukan atau sudah diarsipkan.':
+    'Machine not found or already archived.',
+  'area produksi tidak ditemukan atau sudah diarsipkan.':
+    'Production area not found or already archived.',
+  'pic area tidak ditemukan pada organisasi anda.':
+    'Area PIC not found in your organization.',
+  'site/pabrik tidak ditemukan pada organisasi anda.':
+    'Site/plant not found in your organization.',
+  'anda tidak dapat mengubah peran akun anda sendiri.':
+    'You cannot change the role of your own account.',
+  'anda tidak dapat menonaktifkan akun anda sendiri.':
+    'You cannot deactivate your own account.',
+  'catatan hasil tindakan wajib diisi.': 'Action completion note is required.',
+  'alasan penolakan wajib diisi.': 'Rejection reason is required.',
+  'alasan penandaan duplikat wajib diisi.': 'Duplicate reason is required.',
+  'alasan pembukaan ulang kasus wajib diisi.': 'Reason for reopening case is required.',
+  'alasan penolakan verifikasi wajib diisi.': 'Verification rejection reason is required.',
+  'ringkasan pembelajaran wajib diisi saat menutup kasus.':
+    'Learning summary is required when closing case.',
+  'ringkasan pembelajaran wajib diisi untuk menutup kasus.':
+    'Learning summary is required to close case.',
+  'tindakan ini sudah ditandai selesai sebelumnya.':
+    'This action has already been marked completed.',
+  'tindakan yang sudah selesai tidak dapat diedit; buka ulang terlebih dahulu bila perlu revisi.':
+    'Completed actions cannot be edited; reopen first if revision is needed.',
+  'sebagian tindakan yang dipilih tidak berasal dari kasus ini.':
+    'Some selected actions do not belong to this case.',
+  'jenis kasus tidak valid untuk organisasi anda.':
+    'Invalid case type for your organization.',
+  'keputusan triase tidak valid.': 'Invalid triage decision.',
+  'kategori akar penyebab (6m) tidak valid.': 'Invalid 6M root cause category.',
+  'jenis tindakan tidak valid.': 'Invalid action type.',
+  'tindakan masih berstatus terbuka.': 'Action is still open.',
+  'keputusan verifikasi harus berupa approve atau reject.':
+    'Verification decision must be approve or reject.',
+  'pilih kasus asli yang valid sebagai rujukan duplikat.':
+    'Select a valid original case as duplicate reference.',
+  'kasus rujukan duplikat tidak ditemukan atau tidak valid pada organisasi anda.':
+    'Duplicate reference case not found or invalid in your organization.',
+  'pabrik berhasil ditambahkan.': 'Plant successfully added.',
+  'pabrik berhasil diperbarui.': 'Plant successfully updated.',
+  'area produksi berhasil ditambahkan.': 'Production area successfully added.',
+  'area produksi berhasil diperbarui.': 'Production area successfully updated.',
+  'mesin berhasil ditambahkan.': 'Machine successfully added.',
+  'data mesin berhasil diperbarui.': 'Machine data successfully updated.',
+  'token qr mesin berhasil diperbarui.': 'Machine QR token successfully updated.',
+  'laporan berhasil dikirim.': 'Report successfully submitted.',
+  'triase kasus berhasil disimpan.': 'Case triage successfully saved.',
+  'analisis akar penyebab berhasil disimpan.': 'Root cause analysis successfully saved.',
+  'tindakan berhasil ditambahkan.': 'Action successfully added.',
+  'tindakan berhasil diperbarui.': 'Action successfully updated.',
+  'tindakan berhasil ditandai selesai.': 'Action marked as completed.',
+  'tindakan dibuka ulang untuk dikerjakan kembali.':
+    'Action reopened for further work.',
+  'kasus berhasil dibuka ulang dan dikembalikan ke tindakan berjalan.':
+    'Case successfully reopened and returned to In Progress.',
+  'foto lampiran berhasil diunggah.': 'Attachment photo successfully uploaded.',
+  'foto bukti tindakan berhasil diunggah.': 'Proof photo successfully uploaded.',
+  'pengguna berhasil ditambahkan.': 'User successfully added.',
+  'data pengguna berhasil diperbarui.': 'User data successfully updated.',
+  'notifikasi ditandai sudah dibaca.': 'Notification marked as read.',
+  'semua notifikasi ditandai sudah dibaca.': 'All notifications marked as read.',
+  'konfigurasi risiko berhasil diperbarui.': 'Risk configuration successfully updated.',
+  'konfigurasi berhasil disimpan.': 'Configuration successfully saved.',
+  'tidak dapat terhubung ke server safetylog. periksa koneksi anda.':
+    'Unable to reach SafetyLog server. Check your connection.',
+}
+
+const CONTENT_TRANSLATIONS_ID: Record<string, string> = {
+  'incorrect email or password.': 'Email atau password salah.',
+  'incorrect email or password': 'Email atau password salah.',
+  'invalid email or password.': 'Email atau password salah.',
+  'invalid email or password': 'Email atau password salah.',
+  'unable to reach safetylog server. check your connection.':
+    'Tidak dapat terhubung ke server SafetyLog. Periksa koneksi Anda.',
 }
 
 export function localizeContentText(lang: Language, text?: string | null): string {
   if (!text) return ''
-  if (lang !== 'en') return text
   const clean = text.trim()
   const key = clean.toLowerCase()
+  const keyNoDot = key.replace(/\.+$/, '')
+
+  if (lang !== 'en') {
+    if (CONTENT_TRANSLATIONS_ID[key]) return CONTENT_TRANSLATIONS_ID[key]
+    if (CONTENT_TRANSLATIONS_ID[keyNoDot]) return CONTENT_TRANSLATIONS_ID[keyNoDot]
+    return text
+  }
+
   if (CONTENT_TRANSLATIONS_EN[key]) {
     return CONTENT_TRANSLATIONS_EN[key]
+  }
+  if (CONTENT_TRANSLATIONS_EN[keyNoDot]) {
+    return CONTENT_TRANSLATIONS_EN[keyNoDot]
+  }
+  if (CONTENT_TRANSLATIONS_EN[`${keyNoDot}.`]) {
+    return CONTENT_TRANSLATIONS_EN[`${keyNoDot}.`]
+  }
+
+  // Regex patterns for dynamic messages with numbers/variables
+  const dynamicRules: Array<[RegExp, string]> = [
+    [
+      /^terlalu banyak percobaan login.*coba lagi dalam (\d+) detik\.?/i,
+      'Too many login attempts. Please try again in $1 seconds.',
+    ],
+    [/^permintaan gagal \((\d+)\)\.?/i, 'Request failed ($1).'],
+    [
+      /^layanan server atau ai tidak merespons tepat waktu \((\d+)\)\.? silakan coba lagi\.?/i,
+      'Server or AI service did not respond in time ($1). Please try again.',
+    ],
+  ]
+
+  for (const [pattern, repl] of dynamicRules) {
+    if (pattern.test(clean)) {
+      return clean.replace(pattern, repl)
+    }
   }
 
   // Word/term-level heuristic fallback if not found in exact dictionary
@@ -612,8 +776,23 @@ export function localizeContentText(lang: Language, text?: string | null): strin
     [/\bchecklist pencegahan\b/gi, 'preventive checklist'],
     [/\bsudah dimasukkan dalam inspeksi rutin\b/gi, 'has been included in routine inspection'],
     [/\blaporan uji coba\b/gi, 'test report'],
+    [/\bkemiripan teks gejala[/\s]penyebab\b/gi, 'text similarity of symptoms/causes'],
+    [/\bkemiripan teks gejala dan penyebab\b/gi, 'text similarity of symptoms and causes'],
+    [/\bkemiripan teks gejala\b/gi, 'symptom text similarity'],
+    [/\bkemiripan teks penyebab\b/gi, 'cause text similarity'],
     [/\bkemiripan teks\b/gi, 'text similarity'],
     [/\bmesin sama\b/gi, 'same machine'],
+    [/\bberpotensi duplikat\b/gi, 'potential duplicate'],
+    [/\bperlu peninjauan\b/gi, 'needs review'],
+    [/\bbukan duplikat\b/gi, 'not a duplicate'],
+    [/\btindakan sementara\b/gi, 'temporary action'],
+    [/\btindakan korektif\b/gi, 'corrective action'],
+    [/\btindakan preventif\b/gi, 'preventive action'],
+    [/\binspeksi rutin\b/gi, 'routine inspection'],
+    [/\bpemeliharaan preventif\b/gi, 'preventive maintenance'],
+    [/\bpembersihan berkala\b/gi, 'periodic cleaning'],
+    [/\bkencangkan baut\b/gi, 'tighten bolts'],
+    [/\bpenggantian komponen\b/gi, 'component replacement'],
   ]
 
   for (const [pattern, repl] of replacements) {

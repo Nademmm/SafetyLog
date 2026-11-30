@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ApiError } from '@/lib/api'
 import { isRedirectAllowedForRole, roleHomePath, useAuth } from '@/lib/auth-helpers'
 import { useTheme } from '@/lib/theme-helpers'
-import { useLanguage } from '@/lib/i18n-helpers'
+import { localizeContentText, useLanguage } from '@/lib/i18n-helpers'
 import { LanguageToggle } from '@/components/safety/LanguageToggle'
 import { ThemeToggle } from '@/components/safety/ThemeToggle'
 import { DitheringShader } from '@/components/ui/dithering-shader'
@@ -15,7 +15,7 @@ import { SignIn6, type SignIn6FormValues } from '@/components/ui/sign-in-6'
 export function LoginPage() {
   const { login, isAuthenticated, user } = useAuth()
   const { theme } = useTheme()
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [serverError, setServerError] = React.useState<string | null>(null)
@@ -59,7 +59,7 @@ export function LoginPage() {
       navigate(target, { replace: true })
     } catch (err) {
       if (err instanceof ApiError) {
-        setServerError(err.message)
+        setServerError(localizeContentText(lang, err.message))
       } else {
         setServerError(t('login.networkError'))
       }
@@ -97,7 +97,7 @@ export function LoginPage() {
             register={register}
             errors={errors}
             isSubmitting={isSubmitting}
-            serverError={serverError}
+            serverError={serverError ? localizeContentText(lang, serverError) : null}
             onSubmit={handleSubmit(onSubmit)}
           />
         </div>

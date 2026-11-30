@@ -24,7 +24,7 @@ class AiController extends Controller
     public function triageSuggestion(TriageSuggestionRequest $request): JsonResponse
     {
         $case = $this->resolveCase($request);
-        $data = $this->ai->suggestTriage($request->user(), $case, $request->validated());
+        $data = $this->ai->suggestTriage($request->user(), $case, $request->validated(), $this->resolveLanguage($request));
 
         return response()->json([
             'data' => $data,
@@ -38,7 +38,7 @@ class AiController extends Controller
         $limit = (int) $request->integer('limit', 5);
 
         return response()->json([
-            'data' => $this->ai->analyzeSimilarCases($request->user(), $case, $request->validated(), $limit),
+            'data' => $this->ai->analyzeSimilarCases($request->user(), $case, $request->validated(), $limit, $this->resolveLanguage($request)),
             'meta' => $this->meta(),
         ]);
     }
@@ -53,6 +53,7 @@ class AiController extends Controller
                 $case,
                 $request->validated(),
                 (int) $request->integer('limit', 5),
+                $this->resolveLanguage($request),
             ),
             'meta' => $this->meta(),
         ]);
@@ -63,7 +64,7 @@ class AiController extends Controller
         Gate::authorize('manageActions', $case);
 
         return response()->json([
-            'data' => $this->ai->suggestActions($case),
+            'data' => $this->ai->suggestActions($case, $this->resolveLanguage($request)),
             'meta' => $this->meta(),
         ]);
     }
@@ -87,9 +88,20 @@ class AiController extends Controller
                 $siteId,
                 $request->boolean('refresh'),
                 $organizationId,
+                $this->resolveLanguage($request),
             ),
             'meta' => $this->meta(),
         ]);
+    }
+
+    private function resolveLanguage(Request $request): string
+    {
+        $header = (string) $request->header('Accept-Language', '');
+        if ($request->input('lang') === 'en' || str_starts_with(strtolower($header), 'en')) {
+            return 'en';
+        }
+
+        return 'id';
     }
 
     /**
