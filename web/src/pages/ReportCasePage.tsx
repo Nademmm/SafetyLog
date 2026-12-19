@@ -299,9 +299,9 @@ export function ReportCasePage() {
       <div className="mx-auto max-w-[540px] space-y-5">
         <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-6 space-y-5">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-6 w-6 text-[var(--safety-safe-foreground)] shrink-0" />
+            <CheckCircle2 className="h-8 w-8 text-[var(--safety-safe-foreground)] shrink-0" />
             <div>
-              <h1 className="text-[20px] font-semibold text-[var(--text)]">
+              <h1 className="text-[24px] font-semibold leading-tight text-[var(--text)]">
                 {pick('Laporan Berhasil Dikirim', 'Report Submitted Successfully')}
               </h1>
               <p className="text-[13px] text-[var(--muted)]">
@@ -411,7 +411,7 @@ export function ReportCasePage() {
           errorMessage={scanError}
         />
 
-        <div className="mx-auto max-w-[540px] space-y-2.5">
+        <div className="mx-auto max-w-[540px] space-y-2.5 border-t border-[var(--rule)] pt-4">
           <div className="flex items-center justify-between px-1">
             <span className="text-[13px] text-[var(--muted)]">
               {pick('Stiker QR rusak atau tidak terbaca?', 'QR sticker damaged or unreadable?')}
@@ -432,14 +432,18 @@ export function ReportCasePage() {
 
           {showManualPicker && (
             <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-3.5 space-y-2.5">
+              <label htmlFor="manual-machine-search" className="sr-only">
+                {pick('Cari mesin manual', 'Search machines manually')}
+              </label>
               <input
+                id="manual-machine-search"
                 type="search"
                 value={manualSearch}
                 onChange={(e) => setManualSearch(e.target.value)}
                 placeholder={pick('Cari kode, nama mesin, atau area...', 'Search code, machine name, or area...')}
                 className="h-11 w-full rounded-[6px] border border-[var(--control)] bg-[var(--ground)] px-3 text-[15px] text-[var(--text)] placeholder:text-[var(--faint)] focus:border-[var(--accent)] focus:outline-none"
               />
-              <div className="max-h-64 overflow-y-auto divide-y divide-[var(--rule)] rounded-[6px] border border-[var(--border)] bg-[var(--ground)]">
+              <div className="max-h-64 overflow-y-auto divide-y divide-[var(--rule)]">
                 {machinesQuery.isLoading ? (
                   <div className="p-4 text-[13px] text-[var(--faint)]">
                     {pick('Memuat daftar mesin...', 'Loading machine list...')}
@@ -472,7 +476,7 @@ export function ReportCasePage() {
                         </div>
                       </div>
                       <span className="shrink-0 text-[12px] font-medium text-[var(--muted)]">
-                        {pick('Pilih →', 'Select →')}
+                        {pick('Pilih', 'Select')}
                       </span>
                     </button>
                   ))
@@ -491,24 +495,21 @@ export function ReportCasePage() {
   return (
     <div className="mx-auto max-w-[680px] space-y-4">
       {/* Compact Resolved Machine Header Strip */}
-      <div className="flex flex-col gap-3 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 min-w-0">
-          <QrCode className="h-5 w-5 shrink-0 text-[var(--accent)]" />
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[12px] font-semibold text-[var(--accent)]">
-                {machine.code}
+      <div className="flex flex-col gap-3 border-b border-[var(--rule)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[12px] font-semibold text-[var(--accent)]">
+              {machine.code}
+            </span>
+            {machine.area && (
+              <span className="truncate text-[12px] text-[var(--faint)]">
+                · {localizeAreaName(lang, machine.area.name, machine.area.code)}
               </span>
-              {machine.area && (
-                <span className="truncate text-[12px] text-[var(--faint)]">
-                  · {localizeAreaName(lang, machine.area.name, machine.area.code)}
-                </span>
-              )}
-            </div>
-            <h1 className="truncate text-[18px] font-semibold text-[var(--text)]">
-              {localizeMachineName(lang, machine.name, machine.code)}
-            </h1>
+            )}
           </div>
+          <h1 className="mt-1 truncate text-[24px] font-semibold leading-tight text-[var(--text)]">
+            {localizeMachineName(lang, machine.name, machine.code)}
+          </h1>
         </div>
 
         <button
@@ -558,7 +559,7 @@ export function ReportCasePage() {
             <button
               type="button"
               onClick={() => setShowAllOpenCases((v) => !v)}
-              className="text-[12px] font-medium text-[var(--safety-warning-foreground)] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[12px] font-medium text-[var(--safety-warning-foreground)] hover:underline"
             >
               {showAllOpenCases
                 ? pick('Sembunyikan sebagian', 'Show fewer')
@@ -591,7 +592,7 @@ export function ReportCasePage() {
       {/* Single Ultra-Practical Form Card */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-5"
+        className="space-y-7 pt-1"
       >
         {submitError && (
           <div className="rounded-[6px] border border-[var(--safety-danger-border)] bg-[var(--safety-danger-bg)] px-3.5 py-2.5 text-[13px] text-[var(--safety-danger-foreground)]">
@@ -601,10 +602,13 @@ export function ReportCasePage() {
 
         {/* 1. Jenis Temuan (Vertikal ke bawah, konsisten) */}
         <div className="space-y-2">
-          <span className="block text-[13px] font-semibold text-[var(--text)]">
-            {pick('Jenis Temuan', 'Finding Type')}
-          </span>
-          <div className="flex flex-col gap-2">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">01</span>
+            <span id="finding-type-label" className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Jenis Temuan', 'Finding Type')}
+            </span>
+          </div>
+          <div role="group" aria-labelledby="finding-type-label" className="flex flex-col gap-2">
             {caseTypes.map((ct) => {
               const selected = String(ct.id) === effectiveCaseTypeId
               return (
@@ -628,8 +632,14 @@ export function ReportCasePage() {
         </div>
 
         {/* 2. Dua Pertanyaan Cepat (Tombol konsisten) */}
-        <div className="divide-y divide-[var(--rule)] rounded-[8px] border border-[var(--border)] bg-[var(--ground)]">
-          <div className="flex flex-col gap-2.5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="divide-y divide-[var(--rule)]">
+          <div className="flex items-baseline gap-2.5 py-3">
+            <span className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">02</span>
+            <span className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Kondisi di lapangan', 'On-site conditions')}
+            </span>
+          </div>
+          <div className="flex flex-col gap-2.5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[14px] font-semibold text-[var(--text)]">
               {pick('Mesin berhenti beroperasi?', 'Did the machine stop operating?')}
             </span>
@@ -667,7 +677,7 @@ export function ReportCasePage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-2.5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2.5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[14px] font-semibold text-[var(--text)]">
               {pick('Ada pekerja terdampak?', 'Any workers affected?')}
             </span>
@@ -708,16 +718,19 @@ export function ReportCasePage() {
 
         {/* 3. Deskripsi Kejadian + Quick Chips */}
         <div className="space-y-2">
-          <label htmlFor="description" className="block text-[13px] font-semibold text-[var(--text)]">
-            {pick('Apa yang terjadi?', 'What happened?')}
-          </label>
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">03</span>
+            <label htmlFor="description" className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Apa yang terjadi?', 'What happened?')}
+            </label>
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {(lang === 'en' ? QUICK_SYMPTOMS_EN : QUICK_SYMPTOMS_ID).map((sym) => (
               <button
                 key={sym}
                 type="button"
                 onClick={() => appendSymptom(sym)}
-                className="inline-flex min-h-[36px] items-center rounded-[6px] border border-[var(--control)] bg-[var(--surface)] px-3 text-[12px] font-medium text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[var(--control)] bg-[var(--surface)] px-3 text-[12px] font-medium text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer"
               >
                 + {sym}
               </button>
@@ -736,7 +749,7 @@ export function ReportCasePage() {
             className="w-full rounded-[6px] border border-[var(--control)] bg-[var(--surface)] p-3 text-[15px] text-[var(--text)] placeholder:text-[var(--faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/15"
           />
 
-          <div className="rounded-[6px] border border-[var(--border)] bg-[var(--ground)] p-3.5 space-y-3">
+          <div className="space-y-3 border-t border-[var(--rule)] pt-4">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="text-[13px] font-semibold text-[var(--text)]">
@@ -770,7 +783,7 @@ export function ReportCasePage() {
             {aiTriage && (
               <div
                 role="status"
-                className="space-y-2 rounded-[6px] border border-[var(--rule)] bg-[var(--surface)] p-3"
+                className="space-y-2 border-t border-[var(--rule)] pt-3"
               >
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
                   <span className="text-[var(--muted)]">
@@ -811,7 +824,14 @@ export function ReportCasePage() {
         </div>
 
         {/* 4. Foto Bukti (Kamera & Galeri terpisah) + Kirim */}
-        <div className="space-y-3 pt-1">
+        <div className="space-y-3">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">04</span>
+            <span className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Foto bukti', 'Proof photos')}{' '}
+              <span className="font-normal text-[var(--muted)]">({pick('opsional', 'optional')})</span>
+            </span>
+          </div>
           {photoEntries.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {photoEntries.map((entry, idx) => (
@@ -828,7 +848,7 @@ export function ReportCasePage() {
                     type="button"
                     aria-label={pick('Hapus foto', 'Remove photo')}
                     onClick={() => removePhoto(idx)}
-                    className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-white"
+                    className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-[6px] bg-black/70 text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -904,7 +924,7 @@ export function ReportCasePage() {
                 type="button"
                 onClick={() => setSummaryCaseId(null)}
                 aria-label={pick('Tutup ringkasan', 'Close summary')}
-                className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-[var(--control)] text-[var(--muted)] hover:text-[var(--text)]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border border-[var(--control)] text-[var(--muted)] hover:text-[var(--text)]"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '@/lib/i18n-helpers'
 import { cn } from '@/lib/utils'
 
@@ -14,6 +14,7 @@ export function WaveformLoader({
   className,
 }: WaveformLoaderProps) {
   const { pick } = useLanguage()
+  const reduceMotion = useReducedMotion()
   const heights = size === 'sm' ? [4, 16, 4] : [6, 24, 6]
 
   return (
@@ -31,13 +32,17 @@ export function WaveformLoader({
               'rounded-full bg-[var(--accent)]',
               size === 'sm' ? 'w-0.5' : 'w-1',
             )}
-            animate={{ height: heights }}
-            transition={{
-              duration: 0.9,
-              repeat: Infinity,
-              delay: Math.sin(i) * 0.45,
-              ease: 'easeInOut',
-            }}
+            {...(reduceMotion
+              ? { style: { height: heights[1] } }
+              : {
+                  animate: { height: heights },
+                  transition: {
+                    duration: 0.9,
+                    repeat: Infinity,
+                    delay: Math.sin(i) * 0.45,
+                    ease: 'easeInOut',
+                  },
+                })}
           />
         ))}
       </div>

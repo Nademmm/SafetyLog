@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ChevronRight, Plus, Search, X } from 'lucide-react'
+import { Plus, Search, X } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import { localizeContentText, localizeMachineName, useLanguage } from '@/lib/i18n-helpers'
@@ -79,7 +79,11 @@ export function MyCasesPage() {
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--faint)]"
             aria-hidden="true"
           />
+          <label htmlFor="my-cases-search" className="sr-only">
+            {pick('Cari laporan saya', 'Search my reports')}
+          </label>
           <Input
+            id="my-cases-search"
             type="search"
             value={qInput}
             onChange={(e) => setQInput(e.target.value)}
@@ -87,14 +91,14 @@ export function MyCasesPage() {
               'Cari nomor kasus, mesin, atau deskripsi...',
               'Search case number, machine, or description...',
             )}
-            className="pl-10 pr-10"
+            className="pl-10 pr-12"
           />
           {qInput && (
             <button
               type="button"
               onClick={() => setQInput('')}
               aria-label={pick('Hapus pencarian', 'Clear search')}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-[6px] text-[var(--faint)] hover:text-[var(--text)] cursor-pointer"
+              className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[6px] text-[var(--faint)] hover:text-[var(--text)] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -161,7 +165,7 @@ export function MyCasesPage() {
               <Link
                 key={c.id}
                 to={`/cases/${c.id}`}
-                className={`group flex flex-col gap-1.5 px-4 py-4 sm:px-5 transition-colors ${
+                className={`flex flex-col gap-1.5 px-4 py-4 sm:px-5 transition-colors ${
                   isCritical
                     ? 'bg-[var(--safety-danger-bg)]/20 hover:bg-[var(--safety-danger-bg)]/40'
                     : 'hover:bg-[var(--hover-row)]'
@@ -179,7 +183,7 @@ export function MyCasesPage() {
                 </div>
 
                 {/* Line 2: Machine Name + Code & Description */}
-                <div className="text-[15px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                <div className="text-[16px] font-semibold leading-snug text-[var(--text)] transition-colors line-clamp-1">
                   {c.machine?.name ? localizeMachineName(lang, c.machine.name, c.machine.code) : pick('Mesin / Area', 'Machine / Area')}
                   {c.machine?.code ? (
                     <span className="ml-1.5 font-mono text-[12px] font-normal text-[var(--faint)]">
@@ -211,7 +215,6 @@ export function MyCasesPage() {
                       </span>
                     )}
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                 </div>
               </Link>
             )

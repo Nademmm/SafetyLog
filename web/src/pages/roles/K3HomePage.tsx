@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ChevronRight } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import {
@@ -47,7 +46,7 @@ export function K3HomePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             {pick('Ruang Kerja K3 / Verifikator', 'HSE / Verifier Workspace')}
           </h1>
           <p className="mt-1 text-[14px] text-[var(--muted)]">
@@ -76,40 +75,54 @@ export function K3HomePage() {
         />
       )}
 
-      {/* Divided KPI Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--border)]">
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Menunggu verifikasi', 'Pending verification')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--accent)] tabular-nums">
-            {pendingVerifyQuery.isLoading ? '—' : pendingTotal}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Risiko tinggi terbuka', 'Open high-risk')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-danger-foreground)] tabular-nums">
-            {summary ? summary.high_risk_open_count : '—'}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Selesai bulan ini', 'Closed this month')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-safe-foreground)] tabular-nums">
-            {summary ? summary.closed_this_month_count : '—'}
+      {/* Panel fokus: antrean verifikasi adalah keputusan utama K3 */}
+      {!pendingVerifyQuery.isLoading && pendingTotal > 0 && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[8px] border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-5 py-4">
+          <span className="text-[36px] leading-none font-semibold tabular-nums text-[var(--accent)]">
+            {pendingTotal}
+          </span>
+          <div className="min-w-[220px] flex-1">
+            <p className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Kasus menunggu verifikasi independen', 'Cases awaiting independent verification')}
+            </p>
+            <p className="mt-0.5 text-[13px] leading-snug text-[var(--muted)]">
+              {pick(
+                'Periksa kasus Sedang/Tinggi sudah punya tindakan Preventif selesai sebelum menutupnya.',
+                'Check Medium/High cases have a completed Preventive action before closing them.',
+              )}
+            </p>
           </div>
         </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Mesin berulang (90h)', 'Recurring machines (90d)')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--text)] tabular-nums">
-            {summary ? summary.recurring_machines_count : '—'}
-          </div>
-        </div>
+      )}
+
+      {/* Baris statistik tipografi, tanpa kotak KPI */}
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-y border-[var(--rule)] py-3 text-[13.5px] text-[var(--muted)]">
+        {!pendingVerifyQuery.isLoading && pendingTotal === 0 && (
+          <span>
+            <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">0</strong>{' '}
+            {pick('menunggu verifikasi', 'pending verification')}
+          </span>
+        )}
+        <span>
+          <strong
+            className={`text-[16px] font-semibold tabular-nums ${(summary?.high_risk_open_count ?? 0) > 0 ? 'text-[var(--safety-danger-foreground)]' : 'text-[var(--text)]'}`}
+          >
+            {summary ? summary.high_risk_open_count : '…'}
+          </strong>{' '}
+          {pick('risiko tinggi terbuka', 'open high-risk')}
+        </span>
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--safety-safe-foreground)] tabular-nums">
+            {summary ? summary.closed_this_month_count : '…'}
+          </strong>{' '}
+          {pick('selesai bulan ini', 'closed this month')}
+        </span>
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {summary ? summary.recurring_machines_count : '…'}
+          </strong>{' '}
+          {pick('mesin berulang (90h)', 'recurring machines (90d)')}
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-start">
@@ -121,7 +134,7 @@ export function K3HomePage() {
                 {pick('Antrean Verifikasi K3', 'HSE Verification Queue')}
               </h2>
               {pendingTotal > 0 && (
-                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--accent)] tabular-nums">
+                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--muted)] tabular-nums">
                   ({pendingTotal})
                 </span>
               )}
@@ -131,7 +144,6 @@ export function K3HomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Semua', 'All')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -148,7 +160,7 @@ export function K3HomePage() {
                   <Link
                     key={c.id}
                     to={`/cases/${c.id}`}
-                    className={`group flex flex-col gap-1.5 px-4 py-3.5 sm:px-5 transition-colors ${
+                    className={`flex flex-col gap-1.5 px-4 py-4 sm:px-5 transition-colors ${
                       isHigh
                         ? 'bg-[var(--safety-danger-bg)]/20 hover:bg-[var(--safety-danger-bg)]/40'
                         : 'hover:bg-[var(--hover-row)]'
@@ -156,7 +168,7 @@ export function K3HomePage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-[12px] text-[var(--faint)] min-w-0 truncate">
-                        <span className="font-mono font-medium text-[var(--accent)] tabular-nums">
+                        <span className="font-mono font-medium text-[var(--muted)] tabular-nums">
                           {c.case_number}
                         </span>
                         {c.machine?.code && (
@@ -166,12 +178,12 @@ export function K3HomePage() {
                           </>
                         )}
                       </div>
-                      <span className="shrink-0 text-[12px] font-semibold text-[var(--accent)] group-hover:underline">
+                      <span className="shrink-0 text-[12px] font-semibold text-[var(--accent)]">
                         {pick('Verifikasi', 'Verify')}
                       </span>
                     </div>
 
-                    <div className="text-[14.5px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                    <div className="text-[16px] font-semibold leading-snug text-[var(--text)] line-clamp-1">
                       {c.machine?.name ? localizeMachineName(lang, c.machine.name, c.machine.code) : pick('Mesin / Area', 'Machine / Area')}
                     </div>
                     <p className="text-[13px] leading-snug text-[var(--muted)] line-clamp-2">
@@ -184,7 +196,6 @@ export function K3HomePage() {
                         score={c.risk_assessment.risk_score}
                         label={c.risk_assessment.risk_level_label}
                       />
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                     </div>
                   </Link>
                 )
@@ -211,7 +222,6 @@ export function K3HomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Audit Log', 'Audit Logs')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -226,11 +236,11 @@ export function K3HomePage() {
                 <Link
                   key={c.id}
                   to={`/cases/${c.id}`}
-                  className="group flex flex-col gap-1.5 bg-[var(--safety-danger-bg)]/20 px-4 py-3.5 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/40"
+                  className="flex flex-col gap-1.5 bg-[var(--safety-danger-bg)]/20 px-4 py-4 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/40"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--faint)] min-w-0">
-                      <span className="font-mono font-medium text-[var(--accent)] tabular-nums">
+                      <span className="font-mono font-medium text-[var(--muted)] tabular-nums">
                         {c.case_number}
                       </span>
                       {c.machine?.code && (
@@ -245,7 +255,7 @@ export function K3HomePage() {
                     </span>
                   </div>
 
-                  <div className="text-[14.5px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                  <div className="text-[16px] font-semibold leading-snug text-[var(--text)] line-clamp-1">
                     {c.machine?.name || pick('Mesin / Area', 'Machine / Area')}
                   </div>
 
@@ -256,7 +266,6 @@ export function K3HomePage() {
                         · PIC: <strong className="font-medium text-[var(--text)]">{c.risk_assessment.assigned_pic?.name || pick('Belum ditunjuk', 'Unassigned')}</strong>
                       </span>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                   </div>
                 </Link>
               ))

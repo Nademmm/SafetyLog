@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ChevronRight } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import {
@@ -43,7 +42,7 @@ export function SupervisorHomePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             {pick('Ruang Kerja Supervisor', 'Supervisor Workspace')}
           </h1>
           <p className="mt-1 text-[14px] text-[var(--muted)]">
@@ -75,40 +74,56 @@ export function SupervisorHomePage() {
         />
       )}
 
-      {/* Divided KPI Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--border)]">
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Menunggu triase (Baru)', 'Awaiting triage (New)')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--accent)] tabular-nums">
-            {newCasesQuery.isLoading ? '—' : newCasesTotal}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Total kasus terbuka', 'Total open cases')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--text)] tabular-nums">
-            {summary ? summary.open_cases_count : '—'}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Risiko tinggi terbuka', 'Open high-risk')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-danger-foreground)] tabular-nums">
-            {summary ? summary.high_risk_open_count : '—'}
+      {/* Panel fokus: antrean triase adalah keputusan utama supervisor */}
+      {!newCasesQuery.isLoading && newCasesTotal > 0 && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[8px] border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-5 py-4">
+          <span className="text-[36px] leading-none font-semibold tabular-nums text-[var(--accent)]">
+            {newCasesTotal}
+          </span>
+          <div className="min-w-[220px] flex-1">
+            <p className="text-[15px] font-semibold text-[var(--text)]">
+              {pick('Laporan baru menunggu penilaian risiko', 'New reports awaiting risk assessment')}
+            </p>
+            <p className="mt-0.5 text-[13px] leading-snug text-[var(--muted)]">
+              {pick(
+                'Nilai risiko 5×5 dan tunjuk PIC untuk tiap laporan pada antrean di bawah.',
+                'Assess 5×5 risk and assign a PIC for each report in the queue below.',
+              )}
+            </p>
           </div>
         </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Tindakan terlambat', 'Overdue actions')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-danger-foreground)] tabular-nums">
-            {summary ? summary.overdue_actions_count : '—'}
-          </div>
-        </div>
+      )}
+
+      {/* Baris statistik tipografi, tanpa kotak KPI */}
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-y border-[var(--rule)] py-3 text-[13.5px] text-[var(--muted)]">
+        {!newCasesQuery.isLoading && newCasesTotal === 0 && (
+          <span>
+            <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">0</strong>{' '}
+            {pick('laporan menunggu triase', 'reports awaiting triage')}
+          </span>
+        )}
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {summary ? summary.open_cases_count : '…'}
+          </strong>{' '}
+          {pick('kasus terbuka', 'open cases')}
+        </span>
+        <span>
+          <strong
+            className={`text-[16px] font-semibold tabular-nums ${(summary?.high_risk_open_count ?? 0) > 0 ? 'text-[var(--safety-danger-foreground)]' : 'text-[var(--text)]'}`}
+          >
+            {summary ? summary.high_risk_open_count : '…'}
+          </strong>{' '}
+          {pick('risiko tinggi terbuka', 'open high-risk')}
+        </span>
+        <span>
+          <strong
+            className={`text-[16px] font-semibold tabular-nums ${(summary?.overdue_actions_count ?? 0) > 0 ? 'text-[var(--safety-danger-foreground)]' : 'text-[var(--text)]'}`}
+          >
+            {summary ? summary.overdue_actions_count : '…'}
+          </strong>{' '}
+          {pick('tindakan terlambat', 'overdue actions')}
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-start">
@@ -120,7 +135,7 @@ export function SupervisorHomePage() {
                 {pick('Antrean Triase', 'Triage Queue')}
               </h2>
               {newCasesTotal > 0 && (
-                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--accent)] tabular-nums">
+                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--muted)] tabular-nums">
                   ({newCasesTotal})
                 </span>
               )}
@@ -130,7 +145,6 @@ export function SupervisorHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Semua', 'All')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -147,7 +161,7 @@ export function SupervisorHomePage() {
                   <Link
                     key={c.id}
                     to={`/cases/${c.id}`}
-                    className={`group flex flex-col gap-2.5 px-4 py-4 sm:px-5 transition-colors ${
+                    className={`flex flex-col gap-2 px-4 py-4 sm:px-5 transition-colors ${
                       isCritical
                         ? 'bg-[var(--safety-danger-bg)]/20 hover:bg-[var(--safety-danger-bg)]/40'
                         : 'hover:bg-[var(--hover-row)]'
@@ -166,7 +180,7 @@ export function SupervisorHomePage() {
                     </div>
 
                     <div className="space-y-1 min-w-0">
-                      <div className="text-[15.5px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                      <div className="text-[16px] font-semibold leading-snug text-[var(--text)]">
                         {c.machine?.name ? localizeMachineName(lang, c.machine.name, c.machine.code) : pick('Mesin / Area', 'Machine / Area')}
                         {c.machine?.code ? (
                           <span className="ml-1.5 font-mono text-[12.5px] font-normal text-[var(--faint)]">
@@ -200,9 +214,8 @@ export function SupervisorHomePage() {
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-[5px] border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] transition-colors">
-                        <span>{pick('Nilai Risiko', 'Assess Risk')}</span>
-                        <ChevronRight className="h-3.5 w-3.5" />
+                      <span className="shrink-0 text-[13px] font-semibold text-[var(--accent)]">
+                        {pick('Nilai Risiko', 'Assess Risk')}
                       </span>
                     </div>
                   </Link>
@@ -230,7 +243,6 @@ export function SupervisorHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Semua', 'All')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -247,7 +259,7 @@ export function SupervisorHomePage() {
                   <Link
                     key={c.id}
                     to={`/cases/${c.id}`}
-                    className={`group flex flex-col gap-2 px-4 py-4 sm:px-5 transition-colors ${
+                    className={`flex flex-col gap-2 px-4 py-4 sm:px-5 transition-colors ${
                       isCritical
                         ? 'bg-[var(--safety-danger-bg)]/20 hover:bg-[var(--safety-danger-bg)]/40'
                         : 'hover:bg-[var(--hover-row)]'
@@ -255,7 +267,7 @@ export function SupervisorHomePage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[var(--faint)] min-w-0">
-                        <span className="font-mono font-medium text-[var(--accent)] tabular-nums">
+                        <span className="font-mono font-medium text-[var(--muted)] tabular-nums">
                           {c.case_number}
                         </span>
                         {c.machine?.code && (
@@ -270,7 +282,7 @@ export function SupervisorHomePage() {
                       </span>
                     </div>
 
-                    <div className="text-[15.5px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                    <div className="text-[16px] font-semibold leading-snug text-[var(--text)] line-clamp-1">
                       {c.machine?.name || 'Mesin / Area'}
                     </div>
 
@@ -286,7 +298,6 @@ export function SupervisorHomePage() {
                           · PIC: <strong className="font-medium text-[var(--text)]">{c.risk_assessment.assigned_pic?.name || '—'}</strong>
                         </span>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                     </div>
                   </Link>
                 )
@@ -296,7 +307,7 @@ export function SupervisorHomePage() {
         </section>
       </div>
 
-      {/* Overdue preview strip (clean responsive 12-col table on desktop, minimalist rows on mobile) */}
+      {/* Overdue actions: satu markup responsif, tanpa tabel desktop terpisah */}
       {overdueActions.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">
@@ -313,70 +324,35 @@ export function SupervisorHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Lihat Dashboard', 'View Dashboard')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)]">
-            <div className="hidden md:grid md:grid-cols-12 md:gap-4 border-b border-[var(--rule)] px-5 py-2.5 text-[12px] font-medium text-[var(--faint)]">
-              <div className="col-span-5">{pick('Tindakan & Kasus', 'Action & Case')}</div>
-              <div className="col-span-3">PIC</div>
-              <div className="col-span-2">{pick('Tenggat SLA', 'SLA Due')}</div>
-              <div className="col-span-2 text-right">Status</div>
-            </div>
-
-            <div className="divide-y divide-[var(--rule)]">
-              {overdueActions.slice(0, 4).map((oa) => (
-                <Link
-                  key={oa.id}
-                  to={oa.safety_case ? `/cases/${oa.safety_case.id}` : '/cases'}
-                  className="group block bg-[var(--safety-danger-bg)]/15 px-4 py-3.5 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/35"
-                >
-                  {/* Mobile */}
-                  <div className="flex flex-col gap-1.5 md:hidden">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">
-                        {oa.safety_case?.case_number || '—'}
-                      </span>
-                      <OverduePill label={oa.overdue_label} />
-                    </div>
-                    <div className="text-[14.5px] font-semibold leading-snug text-[var(--text)] line-clamp-2">
-                      {oa.title}
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-[var(--muted)]">
-                      <span>
-                        PIC: <strong className="font-medium text-[var(--text)]">{oa.pic?.name || '—'}</strong>
-                      </span>
-                      <span className="tabular-nums font-medium text-[var(--safety-danger-foreground)]">
-                        {formatDateTime(oa.due_at)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Desktop */}
-                  <div className="hidden md:grid md:grid-cols-12 md:items-center md:gap-4">
-                    <div className="col-span-5 min-w-0 space-y-0.5">
-                      <div className="truncate text-[14px] font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
-                        {oa.title}
-                      </div>
-                      <div className="font-mono text-[12px] font-semibold text-[var(--accent)] tabular-nums">
-                        {oa.safety_case?.case_number || '—'}
-                      </div>
-                    </div>
-                    <div className="col-span-3 truncate text-[13px] font-medium text-[var(--text)]">
-                      {oa.pic?.name || '—'}
-                    </div>
-                    <div className="col-span-2 text-[13px] text-[var(--muted)] tabular-nums">
-                      {formatDateTime(oa.due_at)}
-                    </div>
-                    <div className="col-span-2 flex items-center justify-end gap-2">
-                      <OverduePill label={oa.overdue_label} />
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
+          <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
+            {overdueActions.slice(0, 4).map((oa) => (
+              <Link
+                key={oa.id}
+                to={oa.safety_case ? `/cases/${oa.safety_case.id}` : '/cases'}
+                className="flex flex-col gap-1.5 bg-[var(--safety-danger-bg)]/15 px-4 py-4 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/35"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <span className="font-mono text-[12px] font-semibold text-[var(--muted)] tabular-nums">
+                    {oa.safety_case?.case_number || '…'}
+                  </span>
+                  <OverduePill label={oa.overdue_label} />
+                </div>
+                <div className="text-[16px] font-semibold leading-snug text-[var(--text)] line-clamp-2">
+                  {oa.title}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-[var(--muted)]">
+                  <span>
+                    PIC: <strong className="font-medium text-[var(--text)]">{oa.pic?.name || '…'}</strong>
+                  </span>
+                  <span className="tabular-nums font-medium text-[var(--safety-danger-foreground)]">
+                    {formatDateTime(oa.due_at)}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       )}

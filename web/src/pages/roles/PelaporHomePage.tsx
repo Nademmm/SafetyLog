@@ -1,11 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import {
-  AlertTriangle,
-  ArrowRight,
-  ChevronRight,
-  Plus,
-} from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { useAuth } from '@/lib/auth-helpers'
 import {
@@ -70,7 +65,7 @@ export function PelaporHomePage() {
       {/* Title Row */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             {pick('Ruang Kerja Pelapor', 'Reporter Workspace')}
           </h1>
           <p className="mt-1 text-[14px] text-[var(--muted)]">
@@ -101,58 +96,61 @@ export function PelaporHomePage() {
         />
       )}
 
-      {/* Divided KPI Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-px overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--border)]">
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Laporan aktif saya', 'My active reports')}
-          </div>
-          <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="text-[24px] sm:text-[28px] font-semibold text-[var(--text)] tabular-nums">
-              {myCasesQuery.isLoading ? '—' : openCasesCount}
-            </span>
-            {criticalCasesCount > 0 && (
-              <span className="text-[11.5px] font-semibold text-[var(--safety-danger-foreground)]">
-                · {criticalCasesCount} {pick('kritis', 'critical')}
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Tindakan ditugaskan', 'Assigned actions')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--text)] tabular-nums">
-            {myActionsQuery.isLoading ? '—' : openActionsCount}
-          </div>
-        </div>
+      {/* Overdue hero: satu keputusan utama di layar ini bila ada tindakan lewat tenggat */}
+      {!myActionsQuery.isLoading && overdueActionsCount > 0 && (
         <div
-          className={`col-span-2 md:col-span-1 p-4 sm:p-5 ${
-            overdueActionsCount > 0 ? 'bg-[var(--safety-danger-bg)]' : 'bg-[var(--surface)]'
-          }`}
+          role="alert"
+          className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[8px] border border-[var(--safety-danger-border)] bg-[var(--safety-danger-bg)] px-5 py-4"
         >
-          <div
-            className={`flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium ${
-              overdueActionsCount > 0
-                ? 'text-[var(--safety-danger-foreground)]'
-                : 'text-[var(--muted)]'
-            }`}
-          >
-            {overdueActionsCount > 0 && (
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            )}
-            <span>{pick('Tindakan terlambat', 'Overdue actions')}</span>
+          <span className="text-[36px] leading-none font-semibold tabular-nums text-[var(--safety-danger-foreground)]">
+            {overdueActionsCount}
+          </span>
+          <div className="min-w-[200px] flex-1">
+            <p className="text-[15px] font-semibold text-[var(--safety-danger-foreground)]">
+              {pick('Tindakan terlambat menunggu Anda', 'Overdue actions waiting for you')}
+            </p>
+            <p className="mt-0.5 text-[13px] leading-snug text-[var(--safety-danger-foreground)]">
+              {pick(
+                'Selesaikan yang paling awal melewati tenggat terlebih dahulu.',
+                'Complete the earliest overdue action first.',
+              )}
+            </p>
           </div>
-          <div
-            className={`mt-1.5 text-[24px] sm:text-[28px] font-semibold tabular-nums ${
-              overdueActionsCount > 0
-                ? 'text-[var(--safety-danger-foreground)]'
-                : 'text-[var(--text)]'
-            }`}
+          <Link
+            to="/my-actions"
+            className="inline-flex h-11 items-center rounded-[6px] border border-[var(--safety-danger-border)] bg-[var(--surface)] px-4 text-[13px] font-semibold text-[var(--safety-danger-foreground)] hover:bg-[var(--raised)]"
           >
-            {myActionsQuery.isLoading ? '—' : overdueActionsCount}
-          </div>
+            {pick('Buka Daftar Tindakan', 'Open Action List')}
+          </Link>
         </div>
+      )}
+
+      {/* Baris statistik tipografi, tanpa kotak KPI */}
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-y border-[var(--rule)] py-3 text-[13.5px] text-[var(--muted)]">
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {myCasesQuery.isLoading ? '…' : openCasesCount}
+          </strong>{' '}
+          {pick('laporan aktif saya', 'my active reports')}
+          {criticalCasesCount > 0 && (
+            <span className="font-semibold text-[var(--safety-danger-foreground)]">
+              {' '}
+              · {criticalCasesCount} {pick('kritis', 'critical')}
+            </span>
+          )}
+        </span>
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {myActionsQuery.isLoading ? '…' : openActionsCount}
+          </strong>{' '}
+          {pick('tindakan ditugaskan ke saya', 'actions assigned to me')}
+        </span>
+        {!myActionsQuery.isLoading && overdueActionsCount === 0 && (
+          <span>
+            <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">0</strong>{' '}
+            {pick('tindakan terlambat', 'overdue actions')}
+          </span>
+        )}
       </div>
 
       {/* Two Minimalist Columns: Tindakan Saya (PIC) & Laporan Terakhir Saya */}
@@ -175,26 +173,10 @@ export function PelaporHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Lihat semua', 'View all')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           <div className="overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--rule)]">
-            {overdueActionsCount > 0 && (
-              <div
-                role="alert"
-                className="flex items-center gap-2 bg-[var(--safety-danger-bg)] px-4 py-2.5 sm:px-5 text-[12.5px] font-medium text-[var(--safety-danger-foreground)]"
-              >
-                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {pick(
-                    `${overdueActionsCount} tindakan melewati tenggat waktu.`,
-                    `${overdueActionsCount} action(s) past due.`,
-                  )}
-                </span>
-              </div>
-            )}
-
             {myActionsQuery.isLoading ? (
               <SectionLoading label={pick('Memuat tindakan Anda...', 'Loading your actions...')} className="py-8" />
             ) : myActionsQuery.isError ? (
@@ -217,7 +199,7 @@ export function PelaporHomePage() {
                   <Link
                     key={a.id}
                     to={a.safety_case ? `/cases/${a.safety_case.id}` : '/my-actions'}
-                    className={`group flex flex-col gap-1.5 px-4 py-3.5 sm:px-5 transition-colors ${
+                    className={`flex flex-col gap-1.5 px-4 py-4 sm:px-5 transition-colors ${
                       isOverdue
                         ? 'bg-[var(--safety-danger-bg)]/30 hover:bg-[var(--safety-danger-bg)]/50'
                         : isCompleted
@@ -262,7 +244,7 @@ export function PelaporHomePage() {
                       </div>
                     </div>
 
-                    <div className="text-[15px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+                    <div className="text-[16px] font-semibold leading-snug text-[var(--text)] transition-colors line-clamp-2">
                       {a.title}
                     </div>
 
@@ -277,7 +259,6 @@ export function PelaporHomePage() {
                         {isOverdue ? pick('Lewat tenggat: ', 'Overdue: ') : pick('Tenggat: ', 'Due: ')}
                         {formatDateTime(a.due_at)}
                       </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                     </div>
                   </Link>
                 )
@@ -305,7 +286,6 @@ export function PelaporHomePage() {
                 className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
               >
                 <span>{pick('Lihat semua', 'View all')}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
           </div>
@@ -342,7 +322,7 @@ export function PelaporHomePage() {
                   <Link
                     key={c.id}
                     to={`/cases/${c.id}`}
-                    className={`group flex flex-col gap-1.5 px-4 py-3.5 sm:px-5 transition-colors ${
+                    className={`flex flex-col gap-1.5 px-4 py-4 sm:px-5 transition-colors ${
                       isCritical
                         ? 'bg-[var(--safety-danger-bg)]/25 hover:bg-[var(--safety-danger-bg)]/45'
                         : 'hover:bg-[var(--hover-row)]'
@@ -360,7 +340,7 @@ export function PelaporHomePage() {
                       </span>
                     </div>
 
-                    <div className="text-[15px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                    <div className="text-[16px] font-semibold leading-snug text-[var(--text)] transition-colors line-clamp-1">
                       {c.machine?.name ? localizeMachineName(lang, c.machine.name, c.machine.code) : pick('Mesin / Area', 'Machine / Area')}
                       {c.machine?.code ? (
                         <span className="ml-1.5 font-mono text-[12px] font-normal text-[var(--faint)]">
@@ -391,7 +371,6 @@ export function PelaporHomePage() {
                           </span>
                         )}
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                     </div>
                   </Link>
                 )

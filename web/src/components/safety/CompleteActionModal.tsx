@@ -278,7 +278,7 @@ export function CompleteActionModal({
                         type="button"
                         onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== idx))}
                         aria-label={pick(`Hapus ${file.name}`, `Remove ${file.name}`)}
-                        className="text-[var(--faint)] hover:text-[var(--safety-danger-foreground)]"
+                        className="-mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center text-[var(--faint)] hover:text-[var(--safety-danger-foreground)] cursor-pointer"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -341,6 +341,7 @@ export function CompleteActionModal({
                   </span>
                   <input
                     type="text"
+                    aria-label={pick(`Mengapa ke-${idx + 1}`, `Why #${idx + 1}`)}
                     value={w}
                     onChange={(e) => {
                       const next = [...fiveWhys]

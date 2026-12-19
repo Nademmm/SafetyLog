@@ -71,7 +71,7 @@ export function MyActionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             {pick('Tindakan Saya', 'My Actions')}
           </h1>
           <p className="mt-1 text-[14px] text-[var(--muted)]">
@@ -134,7 +134,7 @@ export function MyActionsPage() {
                       type="button"
                       onClick={() => setFilterOpen(false)}
                       aria-label={pick('Tutup filter', 'Close filter')}
-                      className="flex h-9 w-9 items-center justify-center rounded-[6px] text-[var(--muted)] hover:bg-[var(--raised)]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--muted)] hover:bg-[var(--raised)]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -153,7 +153,7 @@ export function MyActionsPage() {
                           setPage(1)
                           setFilterOpen(false)
                         }}
-                        className={`flex min-h-[44px] sm:min-h-[40px] w-full items-center justify-between rounded-[6px] px-3 text-left text-[14px] transition-colors cursor-pointer ${
+                        className={`flex min-h-[44px] w-full items-center justify-between rounded-[6px] px-3 text-left text-[14px] transition-colors cursor-pointer ${
                           active
                             ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
                             : 'font-normal text-[var(--muted)] hover:bg-[var(--hover-row)] hover:text-[var(--text)]'
@@ -182,8 +182,22 @@ export function MyActionsPage() {
         {actionsQuery.isLoading ? (
           <SectionLoading label={pick('Memuat daftar tindakan...', 'Loading actions...')} className="py-10" />
         ) : actions.length === 0 ? (
-          <div className="p-6 text-[14px] text-[var(--faint)]">
-            {pick('Tidak ada tindakan pada filter ini.', 'No actions match this filter.')}
+          <div className="space-y-3 p-6">
+            <p className="text-[14px] text-[var(--faint)]">
+              {pick('Tidak ada tindakan pada filter ini.', 'No actions match this filter.')}
+            </p>
+            {statusFilter !== 'open' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStatusFilter('open')
+                  setPage(1)
+                }}
+                className="inline-flex h-11 items-center justify-center rounded-[6px] border border-[var(--control)] bg-[var(--ground)] px-4 text-[13.5px] font-semibold text-[var(--text)] hover:bg-[var(--raised)] cursor-pointer"
+              >
+                {pick('Lihat tindakan terbuka', 'View open actions')}
+              </button>
+            )}
           </div>
         ) : (
           actions.map((a) => {
@@ -226,25 +240,10 @@ export function MyActionsPage() {
                         </>
                       )}
                     </div>
-                    <div className="shrink-0 sm:hidden">
-                      {isOverdue ? (
-                        <OverduePill label={a.overdue_label || 'Terlambat'} />
-                      ) : (
-                        <span
-                          className={`text-[11.5px] font-medium ${
-                            isCompleted
-                              ? 'text-[var(--safety-safe-foreground)]'
-                              : 'text-[var(--muted)]'
-                          }`}
-                        >
-                          {localizeActionStatusLabel(lang, a.status_label, a.status)}
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Line 2: Action Title */}
-                  <div className="text-[15px] font-semibold text-[var(--text)] leading-snug">
+                  <div className="text-[16px] font-semibold leading-snug text-[var(--text)]">
                     {localizeContentText(lang, a.title)}
                   </div>
 
@@ -261,7 +260,7 @@ export function MyActionsPage() {
                       className={`inline-flex items-center gap-1 ${
                         isOverdue
                           ? 'font-semibold text-[var(--safety-danger-foreground)]'
-                          : 'text-[var(--faint)]'
+                          : 'font-medium text-[var(--muted)]'
                       }`}
                     >
                       {isOverdue && <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
@@ -270,7 +269,7 @@ export function MyActionsPage() {
                         {formatDateTime(a.due_at)}
                       </span>
                     </span>
-                    <div className="hidden sm:inline-flex items-center">
+                    <div className="inline-flex items-center">
                       {isOverdue ? (
                         <OverduePill label={a.overdue_label || 'Terlambat'} />
                       ) : (

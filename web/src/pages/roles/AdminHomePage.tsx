@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ChevronRight, Settings, Users, Wrench } from 'lucide-react'
+import { Settings, Users, Wrench } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import {
@@ -32,7 +32,7 @@ export function AdminHomePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             {pick('Ruang Kerja Manajer & Admin', 'Manager & Admin Workspace')}
           </h1>
           <p className="mt-1 text-[14px] text-[var(--muted)]">
@@ -57,57 +57,74 @@ export function AdminHomePage() {
         />
       )}
 
-      {/* Divided KPI Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--border)]">
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Kasus terbuka', 'Open cases')}
+      {/* Panel fokus: tindakan terlambat adalah sinyal utama di beranda admin */}
+      {!dashboardQuery.isLoading && (summary?.overdue_actions_count ?? 0) > 0 && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[8px] border border-[var(--safety-danger-border)] bg-[var(--safety-danger-bg)] px-5 py-4"
+        >
+          <span className="text-[36px] leading-none font-semibold tabular-nums text-[var(--safety-danger-foreground)]">
+            {summary?.overdue_actions_count}
+          </span>
+          <div className="min-w-[220px] flex-1">
+            <p className="text-[15px] font-semibold text-[var(--safety-danger-foreground)]">
+              {pick('Tindakan terlambat perlu perhatian', 'Overdue actions need attention')}
+            </p>
+            <p className="mt-0.5 text-[13px] leading-snug text-[var(--safety-danger-foreground)]">
+              {pick(
+                'Pantau tindakan yang melewati tenggat SLA pada daftar di bawah.',
+                'Track actions that passed their SLA due date in the list below.',
+              )}
+            </p>
           </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--text)] tabular-nums">
-            {summary ? summary.open_cases_count : '—'}
-          </div>
+          <Link
+            to="/cases"
+            className="inline-flex h-11 items-center rounded-[6px] border border-[var(--safety-danger-border)] bg-[var(--surface)] px-4 text-[13px] font-semibold text-[var(--safety-danger-foreground)] hover:bg-[var(--raised)]"
+          >
+            {pick('Buka Daftar Kasus', 'Open Case List')}
+          </Link>
         </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Tindakan terlambat', 'Overdue actions')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-danger-foreground)] tabular-nums">
-            {summary ? summary.overdue_actions_count : '—'}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick('Selesai bulan ini', 'Closed this month')}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--safety-safe-foreground)] tabular-nums">
-            {summary ? summary.closed_this_month_count : '—'}
-          </div>
-        </div>
-        <div className="bg-[var(--surface)] p-4 sm:p-5">
-          <div className="text-[12px] sm:text-[13px] font-medium text-[var(--muted)]">
-            {pick(
-              `Mesin berulang (${recurringRule.window_days}h)`,
-              `Recurring machines (${recurringRule.window_days}d)`,
-            )}
-          </div>
-          <div className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--accent)] tabular-nums">
-            {summary ? summary.recurring_machines_count : '—'}
-          </div>
-        </div>
+      )}
+
+      {/* Baris statistik tipografi, tanpa kotak KPI */}
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-y border-[var(--rule)] py-3 text-[13.5px] text-[var(--muted)]">
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {summary ? summary.open_cases_count : '…'}
+          </strong>{' '}
+          {pick('kasus terbuka', 'open cases')}
+        </span>
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--safety-safe-foreground)] tabular-nums">
+            {summary ? summary.closed_this_month_count : '…'}
+          </strong>{' '}
+          {pick('selesai bulan ini', 'closed this month')}
+        </span>
+        <span>
+          <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">
+            {summary ? summary.recurring_machines_count : '…'}
+          </strong>{' '}
+          {pick(`mesin berulang (${recurringRule.window_days}h)`, `recurring machines (${recurringRule.window_days}d)`)}
+        </span>
+        {!dashboardQuery.isLoading && (summary?.overdue_actions_count ?? 0) === 0 && (
+          <span>
+            <strong className="text-[16px] font-semibold text-[var(--text)] tabular-nums">0</strong>{' '}
+            {pick('tindakan terlambat', 'overdue actions')}
+          </span>
+        )}
       </div>
 
       {/* Admin Management Quick Links */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Link
           to="/admin/machines"
-          className="group rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
+          className="rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
         >
           <div className="flex items-center justify-between gap-2 text-[15px] font-semibold text-[var(--text)]">
             <span className="inline-flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+              <Wrench className="h-4 w-4 text-[var(--muted)] transition-colors" />
               <span>{pick('Area, Mesin & Cetak QR', 'Areas, Machines & QR Print')}</span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
           </div>
           <p className="text-[13px] leading-relaxed text-[var(--muted)]">
             {pick(
@@ -119,14 +136,13 @@ export function AdminHomePage() {
 
         <Link
           to="/admin/users"
-          className="group rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
+          className="rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
         >
           <div className="flex items-center justify-between gap-2 text-[15px] font-semibold text-[var(--text)]">
             <span className="inline-flex items-center gap-2">
-              <Users className="h-4 w-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+              <Users className="h-4 w-4 text-[var(--muted)] transition-colors" />
               <span>{pick('Pengguna & Hak Akses', 'Users & Access Roles')}</span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
           </div>
           <p className="text-[13px] leading-relaxed text-[var(--muted)]">
             {pick(
@@ -138,14 +154,13 @@ export function AdminHomePage() {
 
         <Link
           to="/admin/config"
-          className="group rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
+          className="rounded-[8px] bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 transition-colors hover:border-[var(--control)] hover:bg-[var(--hover-row)] space-y-2"
         >
           <div className="flex items-center justify-between gap-2 text-[15px] font-semibold text-[var(--text)]">
             <span className="inline-flex items-center gap-2">
-              <Settings className="h-4 w-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+              <Settings className="h-4 w-4 text-[var(--muted)] transition-colors" />
               <span>{pick('Matriks Risiko & SLA', 'Risk Matrix & SLA')}</span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
           </div>
           <p className="text-[13px] leading-relaxed text-[var(--muted)]">
             {pick(
@@ -165,7 +180,7 @@ export function AdminHomePage() {
                 {pick('Mesin Masalah Berulang', 'Recurring Issue Machines')}
               </h2>
               {recurringMachines.length > 0 && (
-                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--accent)] tabular-nums">
+                <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--muted)] tabular-nums">
                   ({recurringMachines.length})
                 </span>
               )}
@@ -175,7 +190,6 @@ export function AdminHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Semua mesin', 'All machines')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -193,7 +207,7 @@ export function AdminHomePage() {
                 <Link
                   key={m.machine_id}
                   to={`/machines/${m.machine_id}/cases`}
-                  className="group flex items-center justify-between gap-4 px-4 py-3.5 sm:px-5 transition-colors hover:bg-[var(--hover-row)]"
+                  className="flex items-center justify-between gap-4 px-4 py-4 sm:px-5 transition-colors hover:bg-[var(--hover-row)]"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-1.5 text-[12px] text-[var(--faint)]">
@@ -203,7 +217,7 @@ export function AdminHomePage() {
                       <span aria-hidden="true">·</span>
                       <RecurringPill label={m.recurring_label || 'Berulang'} />
                     </div>
-                    <div className="truncate text-[14.5px] font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                    <div className="truncate text-[16px] font-semibold text-[var(--text)]">
                       {localizeMachineName(lang, m.machine_name, m.machine_code)}
                     </div>
                   </div>
@@ -219,7 +233,6 @@ export function AdminHomePage() {
                         )}
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                   </div>
                 </Link>
               ))
@@ -244,7 +257,6 @@ export function AdminHomePage() {
               className="shrink-0 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] font-medium text-[var(--accent)] hover:underline"
             >
               <span>{pick('Cari kasus', 'Search cases')}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-[8px] bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--rule)]">
@@ -259,12 +271,12 @@ export function AdminHomePage() {
                 <Link
                   key={oa.id}
                   to={oa.safety_case ? `/cases/${oa.safety_case.id}` : '/cases'}
-                  className="group flex flex-col gap-1.5 bg-[var(--safety-danger-bg)]/20 px-4 py-3.5 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/40"
+                  className="flex flex-col gap-1.5 bg-[var(--safety-danger-bg)]/20 px-4 py-4 sm:px-5 transition-colors hover:bg-[var(--safety-danger-bg)]/40"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--faint)] min-w-0">
-                      <span className="font-mono font-medium text-[var(--accent)] tabular-nums">
-                        {oa.safety_case?.case_number || '—'}
+                      <span className="font-mono font-medium text-[var(--muted)] tabular-nums">
+                        {oa.safety_case?.case_number || '…'}
                       </span>
                       {oa.safety_case?.machine?.code && (
                         <>
@@ -280,7 +292,7 @@ export function AdminHomePage() {
                     </div>
                   </div>
 
-                  <div className="text-[14.5px] font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+                  <div className="text-[16px] font-semibold leading-snug text-[var(--text)] line-clamp-2">
                     {localizeContentText(lang, oa.title)}
                   </div>
 
@@ -292,7 +304,6 @@ export function AdminHomePage() {
                       <span>
                         {pick('Tenggat', 'Due')} {formatDateTime(oa.due_at)}
                       </span>
-                      <ChevronRight className="h-4 w-4 text-[var(--faint)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text)]" />
                     </div>
                   </div>
                 </Link>

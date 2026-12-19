@@ -274,8 +274,8 @@ export function QrScannerStage({
         </h1>
         <p className="mt-1 text-[14px] text-[var(--muted)]">
           {pick(
-            'Arahkan kamera ke stiker QR mesin — pemindaian berjalan otomatis.',
-            'Point the camera at the machine QR sticker — scanning runs automatically.',
+            'Arahkan kamera ke stiker QR mesin, pemindaian berjalan otomatis.',
+            'Point the camera at the machine QR sticker, scanning runs automatically.',
           )}
         </p>
       </div>
@@ -320,7 +320,7 @@ export function QrScannerStage({
                 type="button"
                 onClick={() => setFacingMode((m) => (m === 'environment' ? 'user' : 'environment'))}
                 aria-label={pick('Balik kamera depan atau belakang', 'Switch front or back camera')}
-                className="absolute right-3 top-3 inline-flex h-10 items-center gap-1.5 rounded-[6px] border border-white/20 bg-black/65 px-3 text-[12px] font-medium text-white hover:bg-black/80 cursor-pointer"
+                className="absolute right-3 top-3 inline-flex h-11 items-center gap-1.5 rounded-[6px] border border-white/20 bg-black/65 px-3 text-[12px] font-medium text-white hover:bg-black/80 cursor-pointer"
               >
                 <SwitchCamera className="h-4 w-4 shrink-0" />
                 <span>{pick('Balik Kamera', 'Flip Camera')}</span>
@@ -328,7 +328,7 @@ export function QrScannerStage({
 
               {/* Subtle Auto-Scan Status Pill (Bottom-Center) */}
               <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-black/70 px-3 py-1 text-[12px] font-medium text-white">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E] animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
                 <span>{pick('Auto-Scan Aktif', 'Auto-Scan Active')}</span>
               </div>
             </>
@@ -352,7 +352,7 @@ export function QrScannerStage({
               <button
                 type="button"
                 onClick={() => setRestartKey((k) => k + 1)}
-                className="inline-flex h-10 items-center gap-2 rounded-[6px] border border-white/25 bg-white/10 px-3.5 text-[13px] font-medium text-white hover:bg-white/20 cursor-pointer"
+                className="inline-flex h-11 items-center gap-2 rounded-[6px] border border-white/25 bg-white/10 px-3.5 text-[13px] font-medium text-white hover:bg-white/20 cursor-pointer"
               >
                 <RefreshCw className="h-4 w-4" />
                 <span>{pick('Coba Kamera Lagi', 'Retry Camera')}</span>
@@ -366,7 +366,7 @@ export function QrScannerStage({
           <span className="text-[13px] text-[var(--muted)]">
             {pick('Punya foto stiker QR?', 'Have a QR sticker photo?')}
           </span>
-          <label className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[var(--control)] bg-[var(--ground)] px-3.5 text-[13px] font-medium text-[var(--text)] hover:bg-[var(--raised)] transition-colors">
+          <label className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[var(--control)] bg-[var(--ground)] px-3.5 text-[13px] font-medium text-[var(--text)] hover:bg-[var(--raised)] transition-colors">
             <Upload className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span>{pick('Unggah QR', 'Upload QR')}</span>
             <input
